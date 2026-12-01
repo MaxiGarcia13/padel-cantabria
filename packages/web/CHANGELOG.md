@@ -1,3 +1,18 @@
+## 0.12.0 (2026-12-01)
+
+### 🧹 Chores
+
+- Update package versions in pnpm-lock and package.json ([b105a70](https://github.com/MaxiGarcia13/padel-cantabria/commit/b105a70))
+
+### 🧱 Updated Dependencies
+
+- Updated @padel-cantabria/shared to 0.7.0
+- Updated @padel-cantabria/database to 0.7.0
+
+### ❤️ Thank You
+
+- Maximiliano Garcia Mortigliengo
+
 ## 0.11.0 (2026-11-11)
 
 ### 🧹 Chores

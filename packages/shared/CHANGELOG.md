@@ -1,3 +1,9 @@
+## 0.7.0 (2026-12-01)
+
+### 🧱 Updated Dependencies
+
+- Updated @padel-cantabria/database to 0.7.0
+
 ## 0.6.0 (2026-11-11)
 
 ### 🧱 Updated Dependencies
