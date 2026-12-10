@@ -2,6 +2,7 @@
 import type { CategoryKey } from '@padel-cantabria/database';
 import { computed, ref } from 'vue';
 import TableSkeleton from '@/components/table-skeleton.vue';
+import { useInfiniteSlice } from '@/composables/use-infinite-slice';
 import { useLeagues } from '@/composables/use-leagues';
 import { useRankingPlayers } from '@/composables/use-ranking-players';
 import { useRankingScope } from '@/composables/use-ranking-scope';
@@ -76,6 +77,12 @@ const {
   leaguesPending,
   leaguesError,
 });
+
+const {
+  visibleItems: visiblePlayers,
+  hasMore,
+  sentinelRef,
+} = useInfiniteSlice(filteredPlayers);
 
 function onLeagueChange(value: string): void {
   resetLeague(value);
@@ -166,10 +173,20 @@ function onGroupChange(value: string): void {
       No hay jugadores que coincidan con los filtros.
     </p>
 
-    <PlayerRankingTableView
+    <div
       v-else
-      :players="filteredPlayers"
-      :category="categoryKey"
-    />
+      class="flex flex-col gap-4"
+    >
+      <PlayerRankingTableView
+        :players="visiblePlayers"
+        :category="categoryKey"
+      />
+      <div
+        v-if="hasMore"
+        ref="sentinelRef"
+        class="h-2 w-full"
+        aria-hidden="true"
+      />
+    </div>
   </section>
 </template>
