@@ -1,3 +1,17 @@
+## 0.14.0 (2026-12-10)
+
+### 🚀 Features
+
+- Integrate infinite scrolling for player rankings ([76a06cb](https://github.com/MaxiGarcia13/padel-cantabria/commit/76a06cb))
+
+### 🐞 Fixes
+
+- Increase player ranking limit from 500 to 1000 ([a365619](https://github.com/MaxiGarcia13/padel-cantabria/commit/a365619))
+
+### ❤️ Thank You
+
+- Maximiliano Garcia Mortigliengo
+
 ## 0.13.0 (2026-12-10)
 
 ### 🚀 Features
