@@ -1,3 +1,18 @@
+## 0.15.0 (2026-12-10)
+
+### 🧹 Chores
+
+- Update package versions and dependencies ([7a7a79d](https://github.com/MaxiGarcia13/padel-cantabria/commit/7a7a79d))
+
+### 🧱 Updated Dependencies
+
+- Updated @padel-cantabria/shared to 0.9.0
+- Updated @padel-cantabria/database to 0.9.0
+
+### ❤️ Thank You
+
+- Maximiliano Garcia Mortigliengo
+
 ## 0.14.0 (2026-12-10)
 
 ### 🚀 Features

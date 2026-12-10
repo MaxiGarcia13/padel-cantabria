@@ -1,3 +1,9 @@
+## 0.6.0 (2026-12-10)
+
+### 🧱 Updated Dependencies
+
+- Updated @padel-cantabria/mcp-tools to 0.6.0
+
 ## 0.5.0 (2026-12-01)
 
 ### 🧱 Updated Dependencies
