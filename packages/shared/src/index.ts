@@ -1,7 +1,13 @@
 export {
   categoryAliasKey,
+  categoryLevelKey,
+  categoryLevelLabel,
+  type CategoryLevelOption,
+  findSiblingCategories,
+  listCategoryLevels,
   normalizeCategoryQuery,
   normalizeCategoryToken,
+  type SiblingCategories,
 } from './category/index.js';
 export { formatNumber } from './format/index.js';
 export { inferGenderFromText, normalizeGender } from './gender/index.js';

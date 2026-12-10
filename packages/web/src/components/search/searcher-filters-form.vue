@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { League, SelectOption } from '@padel-cantabria/database';
 import LoaderIcon from '@/components/icons/loader-icon.vue';
-import Select from '@/components/select.vue';
 import { Button } from '@/components/ui/button';
+import CategorySelect from './category-select.vue';
+import GenderSelect from './gender-select.vue';
+import PhaseSelect from './phase-select.vue';
 import SearcherSkeleton from './searcher-skeleton.vue';
 
 defineProps<{
@@ -51,32 +53,23 @@ const categoryValue = defineModel<string>('categoryValue', { required: true });
     @submit.prevent="emit('submit')"
   >
     <div class="grid min-w-0 flex-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <Select
-        v-if="genders.length > 1"
-        id="gender"
+      <GenderSelect
         :model-value="genderValue"
-        label="Género"
-        :options="genders"
+        :genders="genders"
         :disabled="isNavigating"
         @update:model-value="emit('update:genderValue', $event)"
       />
 
-      <Select
-        v-if="phases.length > 1"
-        id="phase"
+      <PhaseSelect
         :model-value="phaseValue"
-        label="Fase"
-        :options="phases"
+        :phases="phases"
         :disabled="!genderValue || isNavigating"
         @update:model-value="emit('update:phaseValue', $event)"
       />
 
-      <Select
-        v-if="categories.length > 1"
-        id="category"
+      <CategorySelect
         v-model="categoryValue"
-        label="Categoría"
-        :options="categories"
+        :categories="categories"
         :disabled="!phaseValue || isNavigating"
       />
     </div>

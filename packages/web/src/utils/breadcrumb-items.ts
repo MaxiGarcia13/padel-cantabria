@@ -79,6 +79,14 @@ export function calendarBreadcrumbItems(
   ];
 }
 
+export function rankingBreadcrumbItems(): BreadcrumbItem[] {
+  return [
+    HOME_ITEM,
+    { label: 'Ranking', href: '/ranking/players' },
+    { label: 'Jugadores' },
+  ];
+}
+
 export function matchBreadcrumbItems(
   leagues: League[] | undefined,
   category: CategoryKey,

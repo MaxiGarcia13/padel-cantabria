@@ -1,7 +1,10 @@
 ---
 import HeroBrand from '@/components/hero-brand.astro';
 import { Searcher } from '@/components/search';
+import { defaultRankingPath } from '@/utils/default-ranking-path';
 import AppLayout from '../layouts/app-layout.astro';
+
+const rankingHref = defaultRankingPath();
 ---
 
 <AppLayout title="Liga de Pádel Cántabra">
@@ -16,5 +19,9 @@ import AppLayout from '../layouts/app-layout.astro';
     <div class="w-full max-w-3xl">
       <Searcher client:load variant="hero" />
     </div>
+
+    <a href={rankingHref} class="text-sm font-medium text-primary hover:underline">
+      Ver ranking de jugadores
+    </a>
   </main>
 </AppLayout>

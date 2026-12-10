@@ -1,6 +1,7 @@
 import type { Connection } from '@tursodatabase/serverless';
 import type { GetLeaguesParams } from '../repositories/get-leagues.js';
 import type { GetTeamsParams } from '../repositories/get-teams.js';
+import type { GetTopPlayersParams } from '../repositories/get-top-players.js';
 import type { SearchTeamsParams } from '../repositories/search-teams.js';
 import type { CategoryKey } from '../types/match.js';
 import type { TeamPlayer } from '../types/team-player.js';
@@ -13,6 +14,7 @@ import { getTeamPhases } from '../repositories/get-team-phases.js';
 import { getTeamPlayers } from '../repositories/get-team-players.js';
 import { getTeamStanding } from '../repositories/get-team-standing.js';
 import { getTeams } from '../repositories/get-teams.js';
+import { getTopPlayers } from '../repositories/get-top-players.js';
 import { searchTeams } from '../repositories/search-teams.js';
 
 export function createSharedReads(connection: Connection) {
@@ -52,6 +54,8 @@ export function createSharedReads(connection: Connection) {
     getTeamMatches: (teamId: number, category: CategoryKey) =>
       getTeamMatches(connection, teamId, category),
     getTeamPlayers: clientGetTeamPlayers,
+    getTopPlayers: (params: GetTopPlayersParams) =>
+      getTopPlayers(connection, params),
   };
 }
 

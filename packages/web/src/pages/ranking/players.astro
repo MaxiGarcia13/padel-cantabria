@@ -1,0 +1,46 @@
+---
+import Breadcrumb from '@/components/breadcrumb.vue';
+import Header from '@/components/header.astro';
+import PlayerRankingPanel from '@/components/player-ranking/player-ranking-panel.vue';
+import { RANKING_FILTER_ALL } from '@/components/player-ranking/ranking-filter';
+import AppLayout from '@/layouts/app-layout.astro';
+import { parseCategoryParams } from '@/routes';
+import { rankingBreadcrumbItems } from '@/utils/breadcrumb-items';
+
+export const prerender = false;
+
+const categoryKey = parseCategoryParams({
+  league: Astro.url.searchParams.get('league') ?? undefined,
+  gender: Astro.url.searchParams.get('gender') ?? undefined,
+  phase: Astro.url.searchParams.get('phase') ?? undefined,
+  category: Astro.url.searchParams.get('category') ?? undefined,
+});
+
+const initialGroup = Astro.url.searchParams.get('group') ?? RANKING_FILTER_ALL;
+const initialTeam = Astro.url.searchParams.get('team') ?? RANKING_FILTER_ALL;
+const initialQuery = Astro.url.searchParams.get('q') ?? '';
+
+const breadcrumbItems = rankingBreadcrumbItems();
+---
+
+<AppLayout title="Ranking · Pádel Cantabria">
+  <Header
+    league={categoryKey ? String(categoryKey.league_id) : undefined}
+    gender={categoryKey?.gender}
+    phase={categoryKey?.phase}
+    category={categoryKey?.category}
+  />
+
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-4 p-4" transition:animate="fade">
+    <Breadcrumb items={breadcrumbItems} />
+    <main>
+      <PlayerRankingPanel
+        client:load
+        initialCategory={categoryKey}
+        initialGroup={initialGroup}
+        initialTeam={initialTeam}
+        initialQuery={initialQuery}
+      />
+    </main>
+  </div>
+</AppLayout>

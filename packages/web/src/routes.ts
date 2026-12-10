@@ -74,6 +74,29 @@ export function buildMatchPath(
   return `${buildCategoryPath(category)}/match/${encodeURIComponent(String(matchId))}`;
 }
 
+export interface RankingPathFilters {
+  category?: CategoryKey | null;
+  group?: string;
+  team?: string;
+  q?: string;
+}
+
+export function buildRankingPath(
+  categoryOrFilters: CategoryKey | RankingPathFilters,
+): string {
+  const filters: RankingPathFilters
+    = 'league_id' in categoryOrFilters
+      ? { category: categoryOrFilters }
+      : categoryOrFilters;
+
+  const params = rankingSearchParams(filters);
+  const query = params.toString();
+
+  return query
+    ? `/ranking/players?${query}`
+    : '/ranking/players';
+}
+
 export function categorySearchParams(category: CategoryKey): URLSearchParams {
   return new URLSearchParams({
     league: String(category.league_id),
@@ -81,6 +104,32 @@ export function categorySearchParams(category: CategoryKey): URLSearchParams {
     phase: category.phase,
     category: category.category,
   });
+}
+
+export function rankingSearchParams({
+  category,
+  group,
+  team,
+  q,
+}: RankingPathFilters): URLSearchParams {
+  const params = category
+    ? categorySearchParams(category)
+    : new URLSearchParams();
+
+  if (group && group !== 'all') {
+    params.set('group', group);
+  }
+
+  if (team && team !== 'all') {
+    params.set('team', team);
+  }
+
+  const query = q?.trim();
+  if (query) {
+    params.set('q', query);
+  }
+
+  return params;
 }
 
 export function teamMatchesCategory(

@@ -88,6 +88,10 @@ export function useSearchFilters(
   watch(
     genders,
     (genderOptions) => {
+      if (genderOptions.length === 0) {
+        return;
+      }
+
       if (genderOptions.length === 1) {
         genderValue.value = genderOptions[0].value;
         return;
@@ -108,6 +112,10 @@ export function useSearchFilters(
   watch(
     phases,
     (phaseOptions) => {
+      if (phaseOptions.length === 0) {
+        return;
+      }
+
       if (phaseOptions.length === 1) {
         phaseValue.value = phaseOptions[0].value;
         return;
@@ -127,6 +135,10 @@ export function useSearchFilters(
   watch(
     categories,
     (categoryOptions) => {
+      if (categoryOptions.length === 0) {
+        return;
+      }
+
       if (categoryOptions.length === 1) {
         categoryValue.value = categoryOptions[0].value;
         return;
