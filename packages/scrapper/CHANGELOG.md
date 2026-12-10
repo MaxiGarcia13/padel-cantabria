@@ -1,3 +1,10 @@
+## 0.9.0 (2026-12-10)
+
+### 🧱 Updated Dependencies
+
+- Updated @padel-cantabria/shared to 0.8.0
+- Updated @padel-cantabria/database to 0.8.0
+
 ## 0.8.0 (2026-12-01)
 
 ### 🧱 Updated Dependencies

@@ -1,3 +1,13 @@
+## 0.8.0 (2026-12-10)
+
+### 🚀 Features
+
+- Implement player ranking functionality with filters and components ([2d11c0e](https://github.com/MaxiGarcia13/padel-cantabria/commit/2d11c0e))
+
+### ❤️ Thank You
+
+- Maximiliano Garcia Mortigliengo
+
 ## 0.7.0 (2026-12-01)
 
 This was a version bump only for @padel-cantabria/database to align it with other projects, there were no code changes.
