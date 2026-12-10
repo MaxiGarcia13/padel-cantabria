@@ -6,7 +6,7 @@ import { jsonApiError } from '@/server/json-api-error';
 
 export const prerender = false;
 
-const RANKING_LIMIT = 500;
+const RANKING_LIMIT = 1000;
 
 export const GET: APIRoute = async ({ url }) => {
   const categoryKey = parseCategoryParams({
